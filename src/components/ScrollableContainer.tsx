@@ -5,7 +5,7 @@ export const ScrollableContainer = ({ children }: { children: ReactNode }) => {
     return (
         <Flex
             style={{
-                overflowY: "scroll",
+                overflowY: "auto",
             }}
             p={"2rem"}
             mih={"100%"}
