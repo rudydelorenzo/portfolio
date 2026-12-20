@@ -2,6 +2,17 @@ import { ProjectType } from "@/types";
 
 const PROJECTS: ProjectType[] = [
     {
+        name: "Valet",
+        description:
+            "A deployment management framework for Portainer that helps streamline CI workflows. " +
+            "Compatible with OIDC, and includes a full management UI with RBAC.",
+        image: "",
+        languages: ["ts"],
+        technologies: ["nextjs", "docker", "ci", "oidc"],
+        github: "https://github.com/rudydelorenzo/valet",
+        url: "https://hub.docker.com/r/rdelorenzo/valet",
+    },
+    {
         name: "Pantonify",
         description:
             "A fully fledged image editor that puts your art into a " +
@@ -22,6 +33,16 @@ const PROJECTS: ProjectType[] = [
         technologies: ["nodeJS", "ML", "docker", "WebSockets"],
         github: "https://github.com/rudydelorenzo/tunesplit",
         url: "https://tunesplit.rudydelorenzo.ca",
+    },
+    {
+        name: "neowatch",
+        description:
+            "A lightweight ES6 and TypeScript compliant change-monitoring and notification library, published on npm.",
+        image: "/neowatch.png",
+        languages: ["ts"],
+        technologies: ["library", "npm", "es6"],
+        github: "https://github.com/rudydelorenzo/neowatch",
+        url: "https://www.npmjs.com/package/neowatch",
     },
     {
         name: "Wordle Solver",
@@ -86,7 +107,6 @@ const PROJECTS: ProjectType[] = [
         image: "/ftdi.png",
         languages: ["js", "c", "html", "css"],
         technologies: ["drivers", "patching", "expressjs", "ci"],
-        github: "https://github.com/rudydelorenzo/ftdi-driver-server",
         url: "https://drivers.rudydelorenzo.ca/",
     },
     {
