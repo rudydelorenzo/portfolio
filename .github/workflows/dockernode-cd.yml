@@ -1,22 +1,32 @@
-name: Docker + Node deploy
+name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ main ]
-
+    branches: [main]
 
 jobs:
-  deploy:
-    runs-on: self-hosted
-
+  build-and-push:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Add environment variables to .env
-        run: 'touch .env && echo GH_TOKEN="$GH_TOKEN" > .env'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-      - name: Start docker compose
-        run: npm run docker-deploy
-      - name: Check if online (15 tries with backoff)
-        run: wget --retry-connrefused --tries=15 --spider localhost:3004
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Zot registry
+        uses: docker/login-action@v3
+        with:
+          registry: registry.yeg.casa
+          username: ${{ secrets.ZOT_REGISTRY_USER }}
+          password: ${{ secrets.ZOT_REGISTRY_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            registry.yeg.casa/portfolio:latest
+            registry.yeg.casa/portfolio:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

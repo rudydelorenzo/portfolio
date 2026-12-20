@@ -3,7 +3,7 @@ services:
     environment:
       - ENVIRONMENT=production
       - GH_TOKEN=${GH_TOKEN}
-    build: .
+    image: registry.yeg.casa/portfolio:latest
     container_name: portfolio_app
     ports:
       - "3004:3000"
